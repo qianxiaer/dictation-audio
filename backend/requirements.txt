@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn>=0.29
+pypinyin>=0.51
+python-multipart>=0.0.9
+Pillow>=10
+cryptography>=42

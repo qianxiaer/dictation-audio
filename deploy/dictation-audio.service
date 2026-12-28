@@ -1,0 +1,15 @@
+[Unit]
+Description=词语听写音频工具
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/dictation-audio
+# 可选环境变量放 /etc/dictation-audio.env，如 SETUP_TOKEN=<随机长串>
+# （首次建管理员后可删）；同机 Caddy 反代无需改 TRUSTED_PROXY_CIDRS
+EnvironmentFile=-/etc/dictation-audio.env
+Environment=DATA_DIR=/opt/dictation-audio/data
+ExecStart=/usr/local/bin/uvicorn backend.app:app --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

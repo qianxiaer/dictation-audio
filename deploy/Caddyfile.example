@@ -1,0 +1,8 @@
+# Caddy 默认转发 X-Forwarded-For；后端只在 peer 为可信反代
+# （默认回环，即本机 Caddy）时取其最后一项作真实 IP 做登录限流，
+# 后端端口不要直接暴露公网，否则直连者可绕过反代。
+# 后端已做文本 gzip、静态资源长期缓存、音频 Range 流式；
+# 这里不要加 encode，否则可能对 MP3 二次压缩、破坏拖进度分段下载。
+tingxie.askzhao.site {
+    reverse_proxy 127.0.0.1:8000
+}
