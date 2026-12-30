@@ -129,7 +129,6 @@ for f in backend/test_*.py; do python3 "$f" || break; done
 
 ## 说明
 
-本仓库由自建 Gitea 迁移而来，为代码快照（不含迁移前的提交历史）。
 线上部署（tingxie.askzhao.site）的自动发版监测本仓库 main 推送：
 服务器防抖 3 分钟后拉取、构建前端、重启后端，不动 data/。
 推 main 即发版，推之前先跑后端回归与前端构建。
